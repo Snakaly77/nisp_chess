@@ -1,12 +1,17 @@
 // Klasa reprezentująca gońca
 class Bishop {
-    constructor() {
-        this.type = "BISHOP";
-    }
+  constructor() {
+    this.type = "BISHOP";
+  }
 
-    validateMove(move) {
-        
-        // dokoncz implementacje
-        return false;
+  validateMove(move) {
+    const dx = Math.abs(move.destinationX - move.sourceX);
+    const dy = Math.abs(move.destinationY - move.sourceY);
+
+    // Ruch po skosie i figura musi zmienić pozycję
+    if (dx === dy && dx > 0) {
+      return true;
     }
+    return false;
+  }
 }
